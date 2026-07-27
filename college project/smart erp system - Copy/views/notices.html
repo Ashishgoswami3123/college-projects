@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Notices - Smart ERP</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+background:#050505;
+color:white;
+display:flex;
+min-height:100vh;
+
+}
+
+
+
+/* Sidebar */
+
+.sidebar{
+
+width:270px;
+background:linear-gradient(180deg,#111,#050505);
+border-right:1px solid #27272a;
+padding:25px;
+
+}
+
+
+.logo{
+
+font-size:26px;
+font-weight:700;
+margin-bottom:45px;
+
+}
+
+
+.logo i{
+
+color:#a855f7;
+
+}
+
+
+
+.menu a{
+
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+color:#a1a1aa;
+text-decoration:none;
+transition:.3s;
+
+}
+
+
+.menu a:hover,
+.menu .active{
+
+background:linear-gradient(90deg,#7c3aed,#db2777);
+color:white;
+
+}
+
+
+.menu i{
+
+width:25px;
+
+}
+
+
+
+/* Main */
+
+.main{
+
+flex:1;
+padding:35px;
+
+}
+
+
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+
+.user{
+
+background:rgba(255,255,255,.08);
+padding:15px 25px;
+border-radius:15px;
+border:1px solid #27272a;
+
+}
+
+
+
+/* Notice */
+
+.notice-container{
+
+margin-top:35px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:25px;
+
+}
+
+
+
+.notice-card{
+
+background:rgba(255,255,255,.08);
+border:1px solid #27272a;
+border-radius:20px;
+padding:25px;
+transition:.3s;
+
+}
+
+
+
+.notice-card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 30px #9333ea;
+
+}
+
+
+
+.notice-card i{
+
+font-size:35px;
+color:#c084fc;
+margin-bottom:20px;
+
+}
+
+
+
+.notice-card h2{
+
+margin-bottom:10px;
+
+}
+
+
+
+.date{
+
+color:#a1a1aa;
+margin:10px 0;
+
+}
+
+
+
+.badge{
+
+display:inline-block;
+padding:7px 18px;
+border-radius:20px;
+background:#7c3aed;
+font-size:14px;
+
+}
+
+
+
+.urgent{
+
+background:#dc2626;
+
+}
+
+
+
+.normal{
+
+background:#2563eb;
+
+}
+
+
+
+.event{
+
+background:#16a34a;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Smart ERP
+
+</div>
+
+
+
+<div class="menu">
+
+
+<a href="/dashboard">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+<a href="/profile">
+
+<i class="fa-solid fa-user"></i>
+
+Profile
+
+</a>
+
+
+<a href="/attendance">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</a>
+
+
+<a href="/courses">
+
+<i class="fa-solid fa-book"></i>
+
+Courses
+
+</a>
+
+
+<a href="/results">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Results
+
+</a>
+
+
+<a href="/notices" class="active">
+
+<i class="fa-solid fa-bell"></i>
+
+Notices
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="header">
+
+
+<h1>
+
+<i class="fa-solid fa-bullhorn"></i>
+
+College Notices
+
+</h1>
+
+
+
+<div class="user">
+
+<i class="fa-solid fa-circle-user"></i>
+
+<span id="name"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="notice-container">
+
+
+
+<div class="notice-card">
+
+
+<i class="fa-solid fa-file-lines"></i>
+
+
+<h2>Semester Exam Schedule</h2>
+
+
+<p>
+
+End semester examination timetable has been released.
+
+</p>
+
+
+<p class="date">
+
+<i class="fa-solid fa-calendar"></i>
+
+25 July 2026
+
+</p>
+
+
+<span class="badge urgent">
+
+Important
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="notice-card">
+
+
+<i class="fa-solid fa-book"></i>
+
+
+<h2>Assignment Submission</h2>
+
+
+<p>
+
+Submit pending assignments before deadline.
+
+</p>
+
+
+<p class="date">
+
+<i class="fa-solid fa-calendar"></i>
+
+28 July 2026
+
+</p>
+
+
+<span class="badge normal">
+
+Academic
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="notice-card">
+
+
+<i class="fa-solid fa-trophy"></i>
+
+
+<h2>College Fest</h2>
+
+
+<p>
+
+Registration for annual fest is now open.
+
+</p>
+
+
+<p class="date">
+
+<i class="fa-solid fa-calendar"></i>
+
+10 August 2026
+
+</p>
+
+
+<span class="badge event">
+
+Event
+
+</span>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="notice-card">
+
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+
+<h2>Scholarship Update</h2>
+
+
+<p>
+
+New scholarship forms are available.
+
+</p>
+
+
+<p class="date">
+
+<i class="fa-solid fa-calendar"></i>
+
+15 August 2026
+
+</p>
+
+
+<span class="badge normal">
+
+Notice
+
+</span>
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+let name = localStorage.getItem("name");
+
+
+if(name){
+
+document.getElementById("name").innerHTML = name;
+
+}
+
+else{
+
+document.getElementById("name").innerHTML = "Guest";
+
+}
+
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Teacher Students - Smart ERP</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+background:#050505;
+color:white;
+display:flex;
+min-height:100vh;
+}
+
+
+.sidebar{
+
+width:270px;
+background:#111;
+padding:25px;
+border-right:1px solid #27272a;
+
+}
+
+
+.logo{
+
+font-size:26px;
+font-weight:bold;
+margin-bottom:40px;
+
+}
+
+
+.logo i{
+color:#c084fc;
+}
+
+
+
+.menu a{
+
+display:flex;
+gap:15px;
+padding:15px;
+margin:10px 0;
+color:#aaa;
+text-decoration:none;
+border-radius:12px;
+
+}
+
+
+.menu a:hover,
+.active{
+
+background:linear-gradient(90deg,#9333ea,#db2777);
+color:white !important;
+
+}
+
+
+
+.main{
+
+flex:1;
+padding:35px;
+
+}
+
+
+
+.box{
+
+margin-top:30px;
+background:#18181b;
+padding:25px;
+border-radius:20px;
+
+}
+
+
+
+table{
+
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+
+}
+
+
+th{
+
+color:#c084fc;
+
+}
+
+
+th,td{
+
+padding:15px;
+border-bottom:1px solid #333;
+text-align:left;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Smart ERP
+
+</div>
+
+
+
+<div class="menu">
+
+
+<a href="/teacher">
+
+<i class="fa fa-dashboard"></i>
+
+Dashboard
+
+</a>
+
+
+
+<a href="/teacher-students" class="active">
+
+<i class="fa fa-users"></i>
+
+My Students
+
+</a>
+
+
+
+<a href="/login">
+
+<i class="fa fa-right-from-bracket"></i>
+
+Logout
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="main">
+
+
+<h1>
+
+<i class="fa fa-users"></i>
+
+My Students
+
+</h1>
+
+
+
+<div class="box">
+
+
+<table id="studentTable">
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+fetch("/teacher-students")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+
+let table=document.getElementById("studentTable");
+
+
+
+data.forEach(student=>{
+
+
+table.innerHTML += `
+
+<tr>
+
+<td>${student.id}</td>
+
+<td>${student.name}</td>
+
+<td>${student.email}</td>
+
+</tr>
+
+`;
+
+
+});
+
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>

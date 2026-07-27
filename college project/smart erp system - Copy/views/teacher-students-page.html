@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>My Students - Smart ERP</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+background:#050505;
+color:white;
+display:flex;
+min-height:100vh;
+}
+
+
+.sidebar{
+
+width:270px;
+background:linear-gradient(180deg,#111,#050505);
+border-right:1px solid #27272a;
+padding:25px;
+
+}
+
+
+.logo{
+
+font-size:26px;
+font-weight:700;
+margin-bottom:45px;
+
+}
+
+
+.logo i{
+color:#a855f7;
+}
+
+
+.menu a{
+
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+color:#aaa;
+text-decoration:none;
+
+}
+
+
+.menu a:hover,
+.active{
+
+background:linear-gradient(90deg,#7c3aed,#db2777);
+color:white!important;
+
+}
+
+
+.main{
+
+flex:1;
+padding:35px;
+
+}
+
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+.profile{
+
+background:rgba(255,255,255,.08);
+padding:15px 25px;
+border-radius:15px;
+
+}
+
+
+
+.box{
+
+margin-top:35px;
+background:rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+border:1px solid #27272a;
+
+}
+
+
+
+input{
+
+padding:14px;
+width:300px;
+background:#18181b;
+border:none;
+outline:none;
+border-radius:12px;
+color:white;
+
+}
+
+
+
+table{
+
+width:100%;
+margin-top:25px;
+border-collapse:collapse;
+
+}
+
+
+th{
+
+color:#c084fc;
+
+}
+
+
+th,td{
+
+padding:15px;
+border-bottom:1px solid #333;
+text-align:left;
+
+}
+
+
+
+tr:hover{
+
+background:#18181b;
+
+}
+
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-chalkboard-user"></i>
+
+Smart ERP
+
+</div>
+
+
+<div class="menu">
+
+
+<a href="/teacher">
+
+<i class="fa-solid fa-gauge"></i>
+Dashboard
+
+</a>
+
+
+<a href="/teacher-students-page" class="active">
+
+<i class="fa-solid fa-users"></i>
+My Students
+
+</a>
+
+
+<a href="/login">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+
+</a>
+
+
+</div>
+
+</div>
+
+
+
+
+
+<div class="main">
+
+
+<div class="header">
+
+
+<h1>
+
+<i class="fa-solid fa-users"></i>
+
+My Students
+
+</h1>
+
+
+
+<div class="profile">
+
+<i class="fa-solid fa-circle-user"></i>
+
+<span id="name"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="box">
+
+
+<input id="search" placeholder="Search Student...">
+
+
+
+<table id="studentTable">
+
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+document.getElementById("name").innerHTML =
+localStorage.getItem("name");
+
+
+
+let students=[];
+
+
+
+function loadStudents(){
+
+
+fetch("/teacher-students")
+
+.then(res=>res.json())
+
+.then(data=>{
+
+students=data;
+
+displayStudents(data);
+
+});
+
+
+}
+
+
+
+
+function displayStudents(data){
+
+
+let table=document.getElementById("studentTable");
+
+
+
+table.innerHTML=`
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+</tr>
+
+`;
+
+
+
+data.forEach(student=>{
+
+
+table.innerHTML +=`
+
+<tr>
+
+<td>${student.id}</td>
+
+<td>${student.name}</td>
+
+<td>${student.email}</td>
+
+</tr>
+
+`;
+
+
+});
+
+
+}
+
+
+
+
+
+document.getElementById("search")
+.addEventListener("keyup",function(){
+
+
+let value=this.value.toLowerCase();
+
+
+let result=students.filter(s=>
+
+s.name.toLowerCase().includes(value)
+
+);
+
+
+displayStudents(result);
+
+
+});
+
+
+
+loadStudents();
+
+
+</script>
+
+
+
+</body>
+
+</html>

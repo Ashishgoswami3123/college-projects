@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Courses - Smart ERP</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+background:#050505;
+color:white;
+display:flex;
+min-height:100vh;
+
+}
+
+
+/* Sidebar */
+
+.sidebar{
+
+width:270px;
+background:linear-gradient(180deg,#111,#050505);
+border-right:1px solid #27272a;
+padding:25px;
+
+}
+
+
+.logo{
+
+font-size:26px;
+font-weight:700;
+margin-bottom:45px;
+
+}
+
+
+.logo i{
+
+color:#a855f7;
+
+}
+
+
+
+.menu a{
+
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+color:#a1a1aa;
+text-decoration:none;
+transition:.3s;
+
+}
+
+
+.menu a:hover,
+.menu .active{
+
+background:linear-gradient(90deg,#7c3aed,#db2777);
+color:white;
+
+}
+
+
+.menu i{
+
+width:25px;
+
+}
+
+
+
+/* Main */
+
+.main{
+
+flex:1;
+padding:35px;
+
+}
+
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+.user{
+
+background:rgba(255,255,255,.08);
+padding:15px 25px;
+border-radius:15px;
+border:1px solid #27272a;
+
+}
+
+
+
+/* Course Cards */
+
+.courses{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:40px;
+
+}
+
+
+
+.course-card{
+
+background:rgba(255,255,255,.08);
+border:1px solid #27272a;
+border-radius:20px;
+padding:25px;
+transition:.3s;
+
+}
+
+
+
+.course-card:hover{
+
+transform:translateY(-8px);
+box-shadow:0 0 30px #9333ea;
+
+}
+
+
+
+.course-card i{
+
+font-size:40px;
+color:#c084fc;
+margin-bottom:20px;
+
+}
+
+
+
+.course-card h2{
+
+margin-bottom:10px;
+
+}
+
+
+
+.info{
+
+color:#a1a1aa;
+margin:8px 0;
+
+}
+
+
+
+.progress{
+
+height:8px;
+background:#27272a;
+border-radius:10px;
+margin-top:15px;
+
+}
+
+
+.progress span{
+
+display:block;
+height:100%;
+background:linear-gradient(90deg,#9333ea,#db2777);
+border-radius:10px;
+
+}
+
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- Sidebar -->
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Smart ERP
+
+</div>
+
+
+
+<div class="menu">
+
+
+<a href="/dashboard">
+
+<i class="fa-solid fa-house"></i>
+Dashboard
+
+</a>
+
+
+<a href="/profile">
+
+<i class="fa-solid fa-user"></i>
+Profile
+
+</a>
+
+
+<a href="/attendance">
+
+<i class="fa-solid fa-calendar-check"></i>
+Attendance
+
+</a>
+
+
+<a href="/courses" class="active">
+
+<i class="fa-solid fa-book"></i>
+Courses
+
+</a>
+
+
+<a href="/results">
+
+<i class="fa-solid fa-chart-line"></i>
+Results
+
+</a>
+
+
+<a href="/notices">
+
+<i class="fa-solid fa-bell"></i>
+Notices
+
+</a>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<!-- Main Content -->
+
+
+<div class="main">
+
+
+
+<div class="header">
+
+
+<h1>
+
+<i class="fa-solid fa-book-open"></i>
+
+My Courses
+
+</h1>
+
+
+
+<div class="user">
+
+<i class="fa-solid fa-circle-user"></i>
+
+<span id="name"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="courses">
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-code"></i>
+
+<h2>Programming</h2>
+
+<p class="info">
+Faculty: Dr. Sharma
+</p>
+
+<p class="info">
+Credits: 4
+</p>
+
+<p class="info">
+Progress: 85%
+</p>
+
+
+<div class="progress">
+
+<span style="width:85%"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-calculator"></i>
+
+<h2>Mathematics</h2>
+
+<p class="info">
+Faculty: Prof. Singh
+</p>
+
+<p class="info">
+Credits: 4
+</p>
+
+<p class="info">
+Progress: 90%
+</p>
+
+
+<div class="progress">
+
+<span style="width:90%"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-atom"></i>
+
+<h2>Physics</h2>
+
+<p class="info">
+Faculty: Dr. Verma
+</p>
+
+<p class="info">
+Credits: 3
+</p>
+
+<p class="info">
+Progress: 80%
+</p>
+
+
+<div class="progress">
+
+<span style="width:80%"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-microchip"></i>
+
+<h2>Digital Electronics</h2>
+
+<p class="info">
+Faculty: Prof. Kumar
+</p>
+
+<p class="info">
+Credits: 3
+</p>
+
+<p class="info">
+Progress: 75%
+</p>
+
+
+<div class="progress">
+
+<span style="width:75%"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-pen-ruler"></i>
+
+<h2>Engineering Graphics</h2>
+
+<p class="info">
+Faculty: Prof. Gupta
+</p>
+
+<p class="info">
+Credits: 2
+</p>
+
+<p class="info">
+Progress: 88%
+</p>
+
+
+<div class="progress">
+
+<span style="width:88%"></span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="course-card">
+
+<i class="fa-solid fa-database"></i>
+
+<h2>Database System</h2>
+
+<p class="info">
+Faculty: Dr. Mehta
+</p>
+
+<p class="info">
+Credits: 4
+</p>
+
+<p class="info">
+Progress: 70%
+</p>
+
+
+<div class="progress">
+
+<span style="width:70%"></span>
+
+</div>
+
+
+</div>
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+
+let name = localStorage.getItem("name");
+
+
+
+if(name){
+
+document.getElementById("name").innerHTML = name;
+
+}
+
+else{
+
+document.getElementById("name").innerHTML = "Guest";
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

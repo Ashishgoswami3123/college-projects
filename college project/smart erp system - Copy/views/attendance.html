@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Attendance - Smart ERP</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+
+body{
+
+background:#050505;
+color:white;
+display:flex;
+min-height:100vh;
+
+}
+
+
+
+.sidebar{
+
+width:270px;
+background:linear-gradient(180deg,#111,#050505);
+border-right:1px solid #27272a;
+padding:25px;
+
+}
+
+
+
+.logo{
+
+font-size:26px;
+font-weight:700;
+margin-bottom:45px;
+
+}
+
+
+.logo i{
+
+color:#a855f7;
+
+}
+
+
+
+.menu a{
+
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px;
+margin:12px 0;
+border-radius:12px;
+color:#a1a1aa;
+text-decoration:none;
+transition:.3s;
+
+}
+
+
+
+.menu a:hover,
+.menu .active{
+
+background:linear-gradient(90deg,#7c3aed,#db2777);
+color:white;
+
+}
+
+
+
+.menu i{
+
+width:25px;
+
+}
+
+
+
+
+.main{
+
+flex:1;
+padding:35px;
+
+}
+
+
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+
+
+.user{
+
+background:rgba(255,255,255,.08);
+padding:15px 25px;
+border-radius:15px;
+border:1px solid #27272a;
+
+}
+
+
+
+
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:35px;
+
+}
+
+
+
+
+.card{
+
+background:rgba(255,255,255,.08);
+border:1px solid #27272a;
+padding:25px;
+border-radius:20px;
+
+}
+
+
+
+.card:hover{
+
+box-shadow:0 0 25px #9333ea;
+transform:translateY(-5px);
+
+}
+
+
+
+.card i{
+
+font-size:35px;
+color:#c084fc;
+
+}
+
+
+
+.card h2{
+
+font-size:35px;
+margin:15px 0;
+
+}
+
+
+
+.bottom{
+
+display:grid;
+grid-template-columns:2fr 1fr;
+gap:25px;
+margin-top:30px;
+
+}
+
+
+
+.box{
+
+background:rgba(255,255,255,.08);
+border:1px solid #27272a;
+border-radius:20px;
+padding:25px;
+
+}
+
+
+
+
+.subject{
+
+background:#18181b;
+padding:18px;
+border-radius:15px;
+margin:15px 0;
+display:flex;
+justify-content:space-between;
+
+}
+
+
+
+</style>
+
+</head>
+<body>
+
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<i class="fa-solid fa-graduation-cap"></i>
+
+Smart ERP
+
+</div>
+
+
+
+
+<div class="menu">
+
+
+
+<a href="/dashboard">
+
+<i class="fa-solid fa-house"></i>
+
+Dashboard
+
+</a>
+
+
+
+
+<a href="/profile">
+
+<i class="fa-solid fa-user"></i>
+
+Profile
+
+</a>
+
+
+
+
+<a href="/attendance" class="active">
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</a>
+
+
+
+
+<a href="/courses">
+
+<i class="fa-solid fa-book"></i>
+
+Courses
+
+</a>
+
+
+
+
+<a href="/results">
+
+<i class="fa-solid fa-chart-line"></i>
+
+Results
+
+</a>
+
+
+
+
+<a href="/notices">
+
+<i class="fa-solid fa-bell"></i>
+
+Notices
+
+</a>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="header">
+
+
+<h1>
+
+<i class="fa-solid fa-calendar-check"></i>
+
+Attendance
+
+</h1>
+
+
+
+
+<div class="user">
+
+<i class="fa-solid fa-circle-user"></i>
+
+<span id="name"></span>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="cards">
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-chart-pie"></i>
+
+<h2>85%</h2>
+
+<p>Overall Attendance</p>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-user-check"></i>
+
+<h2>102</h2>
+
+<p>Present Days</p>
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<i class="fa-solid fa-user-xmark"></i>
+
+<h2>18</h2>
+
+<p>Absent Days</p>
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="bottom">
+
+
+
+
+
+
+<div class="box">
+
+
+<h2>
+
+<i class="fa-solid fa-chart-line"></i>
+
+Attendance Analytics
+
+</h2>
+
+
+
+<br>
+
+
+<canvas id="chart"></canvas>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="box">
+
+
+<h2>
+
+<i class="fa-solid fa-book"></i>
+
+Subject Wise
+
+</h2>
+
+
+
+
+<div class="subject">
+
+<span>Mathematics</span>
+
+<b>90%</b>
+
+</div>
+
+
+
+
+
+<div class="subject">
+
+<span>Programming</span>
+
+<b>85%</b>
+
+</div>
+
+
+
+
+
+<div class="subject">
+
+<span>Physics</span>
+
+<b>80%</b>
+
+</div>
+
+
+
+
+
+<div class="subject">
+
+<span>Electronics</span>
+
+<b>88%</b>
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<script>
+
+
+
+let name = localStorage.getItem("name");
+
+
+
+if(name){
+
+
+document.getElementById("name").innerHTML=name;
+
+
+}
+
+else{
+
+
+document.getElementById("name").innerHTML="Guest";
+
+
+}
+
+
+
+
+
+
+
+new Chart(document.getElementById("chart"),{
+
+
+type:"line",
+
+
+
+data:{
+
+
+
+labels:[
+
+"Jan",
+
+"Feb",
+
+"Mar",
+
+"Apr",
+
+"May",
+
+"Jun"
+
+],
+
+
+
+
+datasets:[{
+
+
+label:"Attendance %",
+
+
+data:[90,85,88,82,85,87]
+
+
+
+}]
+
+
+
+}
+
+
+
+});
+
+
+
+</script>
+
+
+
+
+</body>
+
+</html>
